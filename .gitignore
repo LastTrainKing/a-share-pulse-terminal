@@ -1,0 +1,33 @@
+# Build outputs
+target/
+dist/
+node_modules/
+*.exe
+*.msi
+*.nsis
+*.zip
+
+# Local data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.log
+logs/
+backups/
+
+# Env & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+coverage/
+*.snap
