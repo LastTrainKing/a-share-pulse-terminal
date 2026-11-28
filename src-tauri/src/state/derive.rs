@@ -107,7 +107,12 @@ pub fn recompute(cache: &mut MarketCache, cfg: &AppConfig, now: i64, closed: boo
             cfg: &cfg.metrics,
         });
 
-        let surge_out = surge::compute(&quotes, &count_res.limit_up, &baselines, &cfg.metrics.surge);
+        let surge_out = if closed {
+            // 收盘 / 午休 / 盘前没有真实的 5 分钟滚动窗口，禁止用静态基线算出伪异动
+            Vec::new()
+        } else {
+            surge::compute(&quotes, &count_res.limit_up, &baselines, &cfg.metrics.surge)
+        };
         let mut surges = HashMap::new();
         let mut deltas = HashMap::new();
         for (code, m, dp, du, dl, da) in surge_out {

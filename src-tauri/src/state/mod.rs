@@ -179,7 +179,10 @@ impl AppState {
             if let Ok(Some((day, market, views))) = dao::last_snapshot(&conn) {
                 cache.day = day;
                 cache.market = market;
-                for v in views {
+                for mut v in views {
+                    // 预热快照只用于展示静态行情；异动分必须由当前交易时段重算，避免把昨日 M 伪装成盘中异动
+                    v.surge = 0.0;
+                    v.surge_rank = 0;
                     cache.views.insert(v.code.clone(), v);
                 }
                 cache.updated_at = now_ms();

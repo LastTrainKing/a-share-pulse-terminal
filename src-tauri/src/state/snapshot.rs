@@ -364,6 +364,7 @@ pub fn surge(state: &AppState) -> SurgeDto {
         .cloned()
         .collect();
     rows.sort_by(|a, b| b.surge.partial_cmp(&a.surge).unwrap_or(std::cmp::Ordering::Equal));
+    rows.retain(|v| v.surge > 0.01);
     let series = rows
         .first()
         .and_then(|v| cache.minute_hist.get(&v.code).cloned())

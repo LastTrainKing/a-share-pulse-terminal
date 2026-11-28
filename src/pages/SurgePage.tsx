@@ -68,6 +68,7 @@ export function SurgePage() {
             onRowClick={(r) => setSelected(r.code)}
             maxHeight="100%"
             dense
+            empty="非交易时段没有 5 分钟增量，M 记 0；盘中按滚动基准实时检测"
             columns={[
               { key: "rank", title: "#", width: "32px", render: (r) => <RankMark rank={r.surgeRank} /> },
               {
