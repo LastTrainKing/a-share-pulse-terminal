@@ -21,10 +21,10 @@ Windows 桌面端的 A 股实时热点监控终端。使用东方财富公开行
 
 ## 源码与上下文
 
-- 源码：[`Source/`](Source/)
-- 项目上下文、历史分钟边界、可复用的项目级提示词：[`Source/PROJECT_CONTEXT.md`](Source/PROJECT_CONTEXT.md)
-- 技术架构：[`Source/docs/技术架构.md`](Source/docs/技术架构.md)
-- 测试报告：[`Source/docs/测试报告.md`](Source/docs/测试报告.md)
+- 源码在本仓库根目录。
+- 项目上下文、历史分钟边界、可复用的项目级提示词：[`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md)
+- 技术架构：[`docs/技术架构.md`](docs/技术架构.md)
+- 测试报告：[`docs/测试报告.md`](docs/测试报告.md)
 - 版本记录：tag `v1.0.1`
 
 ## 数据边界
@@ -43,7 +43,6 @@ Windows 桌面端的 A 股实时热点监控终端。使用东方财富公开行
 ## 构建
 
 ```powershell
-cd Source
 npm install
 npm test
 .\scripts\test-backend.ps1
@@ -52,4 +51,4 @@ npm run tauri build -- --bundles nsis
 
 ## 许可
 
-MIT，详见 [`Source/LICENSE`](Source/LICENSE)。
+MIT，详见 [`LICENSE`](LICENSE)。
