@@ -61,7 +61,7 @@ npm run tauri build -- --bundles nsis
 产物：
 
 - `src-tauri/target/release/a-share-pulse.exe`（需同目录 `WebView2Loader.dll`）
-- `src-tauri/target/release/bundle/nsis/A股热点脉冲终端_1.0.0_x64-setup.exe`
+- `src-tauri/target/release/bundle/nsis/A股热点脉冲终端_1.0.1_x64-setup.exe`
 
 > 本项目在无 Visual Studio 的机器上使用 `stable-x86_64-pc-windows-gnu` 工具链构建；完整的环境变量、中文路径限制与 w64devkit 配置见 [docs/开发说明.md](docs/开发说明.md)。若使用 MSVC 工具链，可忽略该节。
 

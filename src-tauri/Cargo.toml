@@ -1,6 +1,6 @@
 [package]
 name = "a-share-pulse"
-version = "1.0.0"
+version = "1.0.1"
 description = "A股热点脉冲终端 · 实时热点轮动监控"
 authors = ["A-Share Pulse"]
 edition = "2021"

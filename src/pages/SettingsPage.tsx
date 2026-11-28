@@ -181,12 +181,12 @@ export function SettingsPage() {
                 ]}
               />
             </Row>
-            <Row label="界面刷新间隔 (ms)" hint="仅影响 UI 读取缓存频率，不影响采集">
+            <Row label="界面刷新间隔 (ms)" hint="最低 6000ms；仅影响 UI 读取缓存，不影响全市场扫描">
               <Num
                 value={draft.ui.refreshMs}
-                min={300}
+                min={6000}
                 max={60000}
-                step={100}
+                step={1000}
                 onChange={(v) =>
                   update((d) => {
                     d.ui.refreshMs = v;
@@ -194,10 +194,11 @@ export function SettingsPage() {
                 }
               />
             </Row>
-            <Row label="板块列表间隔 (ms)">
+            <Row label="板块列表间隔 (ms)" hint="最低 6000ms">
               <Num
                 value={draft.network.sectorIntervalMs}
-                min={300}
+                min={6000}
+                step={1000}
                 onChange={(v) =>
                   update((d) => {
                     d.network.sectorIntervalMs = v;
@@ -205,10 +206,11 @@ export function SettingsPage() {
                 }
               />
             </Row>
-            <Row label="涨停池间隔 (ms)">
+            <Row label="涨停池间隔 (ms)" hint="最低 6000ms">
               <Num
                 value={draft.network.poolIntervalMs}
-                min={3000}
+                min={6000}
+                step={1000}
                 onChange={(v) =>
                   update((d) => {
                     d.network.poolIntervalMs = v;
@@ -216,10 +218,11 @@ export function SettingsPage() {
                 }
               />
             </Row>
-            <Row label="指数间隔 (ms)">
+            <Row label="指数间隔 (ms)" hint="最低 6000ms">
               <Num
                 value={draft.network.indexIntervalMs}
-                min={3000}
+                min={6000}
+                step={1000}
                 onChange={(v) =>
                   update((d) => {
                     d.network.indexIntervalMs = v;
@@ -227,7 +230,7 @@ export function SettingsPage() {
                 }
               />
             </Row>
-            <Row label="全市场每 tick 页数" hint="60 页约 30 秒扫完；越大越实时，压力越高">
+            <Row label="全市场每 tick 页数" hint="60 页约 20 秒扫完；界面 6 秒刷新不等于全市场 6 秒重扫">
               <Num
                 value={draft.network.sweepPagesPerTick}
                 min={1}

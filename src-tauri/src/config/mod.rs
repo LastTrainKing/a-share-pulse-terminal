@@ -41,7 +41,7 @@ impl Default for AppConfig {
 #[serde(default, rename_all = "camelCase")]
 pub struct UiConfig {
     pub theme: String,
-    /// 全局 UI 刷新间隔（毫秒），1s~5min
+    /// 全局 UI 刷新间隔（毫秒），最低 6s，避免频繁重绘
     pub refresh_ms: u64,
     pub page_size: usize,
     pub show_treemap: bool,
@@ -53,7 +53,7 @@ impl Default for UiConfig {
     fn default() -> Self {
         UiConfig {
             theme: "dark".into(),
-            refresh_ms: 1000,
+            refresh_ms: 6000,
             page_size: 10,
             show_treemap: true,
             show_bump: true,
@@ -91,11 +91,11 @@ impl NetStrategy {
 #[serde(default, rename_all = "camelCase")]
 pub struct NetworkConfig {
     pub strategy: NetStrategy,
-    /// 板块列表刷新间隔（最小 3000ms，宽松只能变大）
+    /// 板块列表刷新间隔（最小 6000ms）
     pub sector_interval_ms: u64,
-    /// 涨停/炸板池刷新间隔（最小 5000ms）
+    /// 涨停/炸板池刷新间隔（最小 6000ms）
     pub pool_interval_ms: u64,
-    /// 指数刷新间隔（最小 10000ms）
+    /// 指数刷新间隔（最小 6000ms）
     pub index_interval_ms: u64,
     /// 每个采集 tick 扫描的全市场分页数（1~6）
     pub sweep_pages_per_tick: usize,
@@ -115,9 +115,9 @@ impl Default for NetworkConfig {
     fn default() -> Self {
         NetworkConfig {
             strategy: NetStrategy::Standard,
-            sector_interval_ms: 3000,
-            pool_interval_ms: 5000,
-            index_interval_ms: 10000,
+            sector_interval_ms: 6000,
+            pool_interval_ms: 6000,
+            index_interval_ms: 6000,
             sweep_pages_per_tick: 2,
             flow_interval_ms: 15000,
             max_concurrency: 4,
@@ -134,17 +134,17 @@ impl NetworkConfig {
         self.strategy = s.clone();
         match s {
             NetStrategy::Turbo => {
-                self.sector_interval_ms = 3000;
-                self.pool_interval_ms = 5000;
-                self.index_interval_ms = 10000;
+                self.sector_interval_ms = 6000;
+                self.pool_interval_ms = 6000;
+                self.index_interval_ms = 6000;
                 self.sweep_pages_per_tick = 3;
                 self.flow_interval_ms = 15000;
                 self.concept_interval_ms = 20000;
             }
             NetStrategy::Standard => {
                 self.sector_interval_ms = 6000;
-                self.pool_interval_ms = 8000;
-                self.index_interval_ms = 15000;
+                self.pool_interval_ms = 6000;
+                self.index_interval_ms = 6000;
                 self.sweep_pages_per_tick = 2;
                 self.flow_interval_ms = 30000;
                 self.concept_interval_ms = 30000;
@@ -162,9 +162,9 @@ impl NetworkConfig {
 
     /// 强制协议下限（任何策略/自定义值均不得低于此）。
     pub fn clamp(&mut self) {
-        self.sector_interval_ms = self.sector_interval_ms.max(3000).min(600_000);
-        self.pool_interval_ms = self.pool_interval_ms.max(5000).min(600_000);
-        self.index_interval_ms = self.index_interval_ms.max(10000).min(600_000);
+        self.sector_interval_ms = self.sector_interval_ms.max(6000).min(600_000);
+        self.pool_interval_ms = self.pool_interval_ms.max(6000).min(600_000);
+        self.index_interval_ms = self.index_interval_ms.max(6000).min(600_000);
         self.flow_interval_ms = self.flow_interval_ms.max(15000).min(600_000);
         self.sweep_pages_per_tick = self.sweep_pages_per_tick.clamp(1, 6);
         self.max_concurrency = self.max_concurrency.clamp(1, 4);
@@ -490,7 +490,7 @@ impl AppConfig {
 
     pub fn normalize(&mut self) {
         self.network.clamp();
-        self.ui.refresh_ms = self.ui.refresh_ms.clamp(500, 300_000);
+        self.ui.refresh_ms = self.ui.refresh_ms.clamp(6000, 300_000);
         self.ui.page_size = self.ui.page_size.clamp(5, 50);
         self.storage.retention_days = self.storage.retention_days.clamp(1, 365);
         self.storage.cleanup_hour = self.storage.cleanup_hour.min(23);
@@ -534,12 +534,22 @@ mod tests {
     }
 
     #[test]
+    fn ui_refresh_floor_is_six_seconds() {
+        let mut cfg = AppConfig::default();
+        cfg.ui.refresh_ms = 1000;
+        cfg.normalize();
+        assert_eq!(cfg.ui.refresh_ms, 6000);
+        assert_eq!(AppConfig::default().ui.refresh_ms, 6000);
+    }
+
+    #[test]
     fn strategy_clamped_to_protocol_minimum() {
         let mut net = NetworkConfig::default();
         net.apply_strategy(&NetStrategy::Turbo);
         net.sector_interval_ms = 1000; // 伪造更激进值
         net.clamp();
-        assert_eq!(net.sector_interval_ms, 3000);
-        assert_eq!(net.pool_interval_ms, 5000);
+        assert_eq!(net.sector_interval_ms, 6000);
+        assert_eq!(net.pool_interval_ms, 6000);
+        assert_eq!(net.index_interval_ms, 6000);
     }
 }

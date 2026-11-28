@@ -26,7 +26,7 @@ const SORTS: { value: SortKey; label: string }[] = [
 ];
 
 export function SectorsPage() {
-  const refreshMs = useAppStore((s) => s.settings?.ui.refreshMs ?? 1000);
+  const refreshMs = useAppStore((s) => s.settings?.ui.refreshMs ?? 6000);
   const paused = useAppStore((s) => s.paused);
   const version = useAppStore((s) => s.cockpit?.version ?? 0);
   const watchlist = useAppStore((s) => s.boot?.watchlist ?? []);
@@ -54,7 +54,7 @@ export function SectorsPage() {
     }
   };
 
-  usePoll(load, Math.max(3000, refreshMs * 3), !paused);
+  usePoll(load, Math.max(6000, refreshMs), !paused);
 
   const suggestions = useMemo(() => {
     if (!query.trim()) return [];

@@ -328,7 +328,7 @@ impl Collector {
             return Ok(());
         }
 
-        // 板块分页轮转（每 tick 各抓 1 页，行业 6 页≈5s、概念 7 页≈6s）
+        // 板块分页轮转（行业 6 页、概念 7 页；受 6s 类级下限约束，整轮约 78s）
         for (idx, kind) in [SectorKind::Industry, SectorKind::Concept].iter().enumerate() {
             let pages = if *kind == SectorKind::Industry { 6 } else { 7 };
             let pn = self.sector_cursor[idx];

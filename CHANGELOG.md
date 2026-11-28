@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/), versioning follows SemVer.
 
+## [1.0.1] - 2026-11-28
+
+### Changed
+
+- 界面刷新默认值与最低值统一为 6 秒；快捷预设改为 6s / 10s / 30s / 60s。
+- 板块列表、涨停池、指数采集间隔默认与下限统一为 6 秒；全市场 60 页扫描仍约 20 秒一轮，分钟历史仍按 1 分钟聚合。
+- `market-tick` 事件推送也受 6 秒节流，避免事件监听绕过刷新设置把界面拉回秒级。
+
+### Tests
+
+- 前端 6 / 6、后端 14 / 14 通过；新增 UI 刷新下限 6 秒配置测试。
+
 ## [1.0.0] - 2026-11-28
 
 ### Added

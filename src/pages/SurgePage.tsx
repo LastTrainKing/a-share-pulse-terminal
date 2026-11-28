@@ -12,7 +12,7 @@ import { api } from "../utils/api";
 import { colorOf, fmtAmount, fmtPct } from "../utils/format";
 
 export function SurgePage() {
-  const refreshMs = useAppStore((s) => s.settings?.ui.refreshMs ?? 1000);
+  const refreshMs = useAppStore((s) => s.settings?.ui.refreshMs ?? 6000);
   const paused = useAppStore((s) => s.paused);
   const notify = useAppStore((s) => s.notify);
   const [data, setData] = useState<Surge | null>(null);
@@ -28,7 +28,7 @@ export function SurgePage() {
       notify(`异动数据读取失败：${String(e)}`, "err");
     }
   };
-  usePoll(load, Math.max(2000, refreshMs * 2), !paused);
+  usePoll(load, Math.max(6000, refreshMs), !paused);
 
   useEffect(() => {
     if (!selected) return;

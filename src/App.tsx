@@ -29,8 +29,7 @@ const NAV: { key: PageKey; icon: string; label: keyof import("./types").NamingCo
 ];
 
 const PRESETS = [
-  { value: "1000", label: "1s" },
-  { value: "5000", label: "5s" },
+  { value: "6000", label: "6s" },
   { value: "10000", label: "10s" },
   { value: "30000", label: "30s" },
   { value: "60000", label: "60s" },
@@ -58,7 +57,7 @@ export function App() {
     void init();
   }, [init]);
 
-  const refreshMs = settings?.ui.refreshMs ?? 1000;
+  const refreshMs = settings?.ui.refreshMs ?? 6000;
   usePoll(refreshCockpit, refreshMs, !paused);
 
   useEffect(() => {
@@ -67,7 +66,8 @@ export function App() {
     let last = 0;
     listen("market-tick", () => {
       const now = Date.now();
-      if (now - last < 600) return;
+      // 事件推送不能绕过 6 秒下限；否则界面仍会被后台 tick 拉到秒级
+      if (now - last < refreshMs) return;
       last = now;
       void refreshCockpit();
     })
@@ -80,7 +80,7 @@ export function App() {
       disposed = true;
       unlisten?.();
     };
-  }, [refreshCockpit]);
+  }, [refreshCockpit, refreshMs]);
 
   const changeRefresh = async (v: string) => {
     if (!settings) return;

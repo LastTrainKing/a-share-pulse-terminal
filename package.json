@@ -1,7 +1,7 @@
 {
   "name": "a-share-pulse-terminal",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "A股热点脉冲终端 · 实时热点轮动监控桌面应用",
   "scripts": {

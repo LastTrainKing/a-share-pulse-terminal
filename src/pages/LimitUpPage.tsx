@@ -16,7 +16,7 @@ import { statusTone } from "../utils/labels";
 type Tab = "sealed" | "broken";
 
 export function LimitUpPage() {
-  const refreshMs = useAppStore((s) => s.settings?.ui.refreshMs ?? 1000);
+  const refreshMs = useAppStore((s) => s.settings?.ui.refreshMs ?? 6000);
   const paused = useAppStore((s) => s.paused);
   const notify = useAppStore((s) => s.notify);
   const [topics, setTopics] = useState<Topics | null>(null);
@@ -30,7 +30,7 @@ export function LimitUpPage() {
       notify(`涨停池读取失败：${String(e)}`, "err");
     }
   };
-  usePoll(load, Math.max(2500, refreshMs * 2), !paused);
+  usePoll(load, Math.max(6000, refreshMs), !paused);
 
   const list = tab === "sealed" ? topics?.sealed ?? [] : topics?.broken ?? [];
 
